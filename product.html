@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Деталі товару - SmartShop</title>
+    <style>
+	.main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo::before {
+            content: "📱";
+            font-size: 2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            margin-bottom: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Product Details */
+        .product-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .product-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15rem;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff4757;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .product-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .product-brand {
+            color: #667eea;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .stars {
+            color: #ffd700;
+        }
+
+        .reviews {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .product-price-section {
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        .product-price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price small {
+            font-size: 0.4em;
+            color: #999;
+        }
+
+        .old-price {
+            font-size: 1.5rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 1rem;
+        }
+
+        .product-description {
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #f5f5f5;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Specifications */
+        .specifications {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .specifications h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .spec-category {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .spec-category h3 {
+            font-size: 1.2rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .spec-value {
+            color: #333;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* Features */
+        .features {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .features h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Reviews */
+        .reviews-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .reviews-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .review-card {
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .review-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .review-stars {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem 20px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-details {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+
+            .main-image {
+                height: 300px;
+                font-size: 8rem;
+            }
+
+            .product-title {
+                font-size: 1.8rem;
+            }
+
+            .product-price {
+                font-size: 2rem;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">SmartShop</a>
+            <ul>
+                <li><a href="index.html#home">Головна</a></li>
+                <li><a href="index.html#catalog">Каталог</a></li>
+                <li><a href="#about">Про нас</a></li>
+                
+                <li>
+                    <div class="cart-icon" onclick="goToCart()">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Головна</a> / <a href="index.html#catalog">Каталог</a> / <span id="breadcrumbProduct"></span>
+        </div>
+
+        <div class="product-details">
+            <div class="product-gallery">
+                <div class="main-image" id="productImage"></div>
+            </div>
+
+            <div class="product-info-section">
+                <div class="product-brand" id="productBrand"></div>
+                <h1 class="product-title" id="productTitle"></h1>
+                
+                <div class="product-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="reviews">(247 відгуків)</span>
+                </div>
+
+                <div class="product-price-section">
+                    <div class="product-price" id="productPrice"></div>
+                    <p style="color: #10ac84; font-weight: 600; font-size: 1.1rem;">✓ В наявності</p>
+                </div>
+
+                <p class="product-description" id="productDescription"></p>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="addToCart()" style="flex: 2;">
+                        🛒 Додати в кошик
+                    </button>
+                    <button class="btn btn-secondary" onclick="buyNow()" style="flex: 1;">
+                        Купити зараз
+                    </button>
+                </div>
+
+                <div style="padding: 1rem; background: #e8f4f8; border-radius: 10px; margin-top: 1rem;">
+                    <p style="font-weight: 600; color: #667eea; margin-bottom: 0.5rem;">🚚 Доставка</p>
+                    <p style="font-size: 0.9rem; color: #555;">Безкоштовна доставка по Україні • Самовивіз з магазину • Оплата при отриманні</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="specifications">
+            <h2> Технічні характеристики</h2>
+            <div class="specs-grid" id="specsGrid"></div>
+        </div>
+
+        
+
+        <div class="reviews-section">
+            <h2> Відгуки покупців</h2>
+            <div id="reviewsContainer"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 SmartShop. Усі права захищені.</p>
+        <p>Курсова робота з веб-технологій</p>
+    </footer>
+
+    <script>
+        // Повні дані про продукт 
+        const productsData = {
+            1: {
+                id: 1,
+                brand: "Apple",
+                name: "iPhone 15 Pro Max",
+                fullName: "Apple iPhone 15 Pro Max 256GB Natural Titanium",
+                price: 54999,
+                oldPrice: 59999,
+                img: "images/ap15blue.png",
+                badge: "ХІТ",
+                description: "Новий iPhone 15 Pro Max з революційним титановим корпусом та потужним процесором A17 Pro. Професійна камера з 5-кратним оптичним зумом та підтримка Apple Intelligence для неймовірних можливостей.",
+                specs: {
+                    display: {
+                        title: " Дисплей",
+                        items: {
+                            "Діагональ": "6.7 дюймів",
+                            "Роздільна здатність": "2796×1290 пікселів",
+                            "Тип": "Super Retina XDR OLED",
+                            "Частота оновлення": "120 Гц ProMotion",
+                            "Яскравість": "до 2000 ніт"
+                        }
+                    },
+                    performance: {
+                        title: " Продуктивність",
+                        items: {
+                            "Процесор": "Apple A17 Pro",
+                            "Графіка": "GPU 6-ядерний",
+                            "Пам'ять": "256 GB",
+                            "Оперативна пам'ять": "8 GB"
+                        }
+                    },
+                    camera: {
+                        title: " Камера",
+                        items: {
+                            "Основна": "48 MP (широкутна)",
+                            "Телеоб'єктив": "12 MP (5x zoom)",
+                            "Ультраширока": "12 MP",
+                            "Фронтальна": "12 MP TrueDepth",
+                            "Відео": "4K ProRes, Dolby Vision"
+                        }
+                    },
+                    battery: {
+                        title: " Батарея",
+                        items: {
+                            "Час роботи": "до 29 годин відео",
+                            "Зарядка": "USB-C, 20W",
+                            "Бездротова": "MagSafe 15W, Qi2",
+                            "Швидка зарядка": "50% за 30 хв"
+                        }
+                    }
+                },
+                
+            },
+            2: {
+                id: 2,
+                brand: "Samsung",
+                name: "Galaxy S24 Ultra",
+                fullName: "Samsung Galaxy S24 Ultra 512GB Titanium Black",
+                price: 49999,
+                oldPrice: 54999,
+                img: "images/GalaxyS24pr.png",
+                badge: "НОВИНКА",
+                description: "Флагманський Samsung Galaxy S24 Ultra з революційним Galaxy AI та S Pen. Неймовірний 200MP сенсор камери та потужний процесор Snapdragon 8 Gen 3 для вражаючої продуктивності.",
+                specs: {
+                    display: {
+                        title: " Дисплей",
+                        items: {
+                            "Діагональ": "6.8 дюймів",
+                            "Роздільна здатність": "3120×1440 пікселів",
+                            "Тип": "Dynamic AMOLED 2X",
+                            "Частота оновлення": "1-120 Гц адаптивна",
+                            "Яскравість": "до 2600 ніт"
+                        }
+                    },
+                    performance: {
+                        title: " Продуктивність",
+                        items: {
+                            "Процесор": "Snapdragon 8 Gen 3",
+                            "Графіка": "Adreno 750",
+                            "Пам'ять": "512 GB UFS 4.0",
+                            "Оперативна пам'ять": "12 GB"
+                        }
+                    },
+                    camera: {
+                        title: " Камера",
+                        items: {
+                            "Основна": "200 MP (широкутна)",
+                            "Телеоб'єктив": "50 MP (5x) + 10 MP (3x)",
+                            "Ультраширока": "12 MP",
+                            "Фронтальна": "12 MP",
+                            "Відео": "8K 30fps"
+                        }
+                    },
+                    battery: {
+                        title: " Батарея",
+                        items: {
+                            "Ємність": "5000 mAh",
+                            "Зарядка": "45W Super Fast Charging",
+                            "Бездротова": "15W Fast Wireless",
+                            "Зворотна": "4.5W Wireless PowerShare"
+                        }
+                    }
+                },
+               
+            },
+            3: {
+                id: 3,
+                brand: "Xiaomi",
+                name: "14 Pro",
+                fullName: "Xiaomi 14 Pro 256GB White",
+                price: 29999,
+                img: "images/xi14.png",
+                badge: "",
+                description: "Преміальний флагман Xiaomi з камерою від Leica. Snapdragon 8 Gen 3 забезпечує неймовірну швидкість, а дисплей AMOLED 120Hz — плавність інтерфейсу.",
+                specs: {
+                    display: {
+                        title: " Дисплей",
+                        items: {
+                            "Діагональ": "6.73 дюйма",
+                            "Роздільна здатність": "3200×1440 пікселів",
+                            "Тип": "AMOLED LTPO",
+                            "Частота оновлення": "1-120 Гц",
+                            "Яскравість": "3000 ніт пік"
+                        }
+                    },
+                    performance: {
+                        title: " Продуктивність",
+                        items: {
+                            "Процесор": "Snapdragon 8 Gen 3",
+                            "Графіка": "Adreno 750",
+                            "Пам'ять": "256 GB UFS 4.0",
+                            "Оперативна пам'ять": "12 GB LPDDR5X"
+                        }
+                    },
+                    camera: {
+                        title: " Камера",
+                        items: {
+                            "Основна": "50 MP Leica",
+                            "Телеоб'єктив": "50 MP (3.2x)",
+                            "Ультраширока": "50 MP",
+                            "Фронтальна": "32 MP",
+                            "Відео": "8K 24fps, 4K 60fps"
+                        }
+                    },
+                    battery: {
+                        title: " Батарея",
+                        items: {
+                            "Ємність": "4880 mAh",
+                            "Зарядка": "120W HyperCharge",
+                            "Бездротова": "50W",
+                            "Повна зарядка": "18 хвилин"
+                        }
+                    }
+                },
+                
+            },
+            4: {
+                id: 4,
+                brand: "Google",
+                name: "Pixel 8 Pro",
+                fullName: "Google Pixel 8 Pro 128GB Bay",
+                price: 34999,
+                img: "images/pixel-8.png",
+                badge: "",
+                description: "Розумний телефон від Google з найкращим AI. Tensor G3 процесор та революційні функції фотографії роблять кожен знімок ідеальним.",
+                specs: {
+                    display: {
+                        title: " Дисплей",
+                        items: {
+                            "Діагональ": "6.7 дюймів",
+                            "Роздільна здатність": "2992×1344 пікселів",
+                            "Тип": "LTPO OLED",
+                            "Частота оновлення": "1-120 Гц",
+                            "Яскравість": "2400 ніт пік"
+                        }
+                    },
+                    performance: {
+                        title: " Продуктивність",
+                        items: {
+                            "Процесор": "Google Tensor G3",
+                            "Графіка": "Mali-G715 MC10",
+                            "Пам'ять": "128 GB UFS 3.1",
+                            "Оперативна пам'ять": "12 GB LPDDR5X"
+                        }
+                    },
+                    camera: {
+                        title: " Камера",
+                        items: {
+                            "Основна": "50 MP Octa PD",
+                            "Телеоб'єктив": "48 MP (5x)",
+                            "Ультраширока": "48 MP",
+                            "Фронтальна": "10.5 MP",
+                            "Відео": "4K 60fps, 10-bit HDR"
+                        }
+                    },
+                    battery: {
+                        title: " Батарея",
+                        items: {
+                            "Ємність": "5050 mAh",
+                            "Зарядка": "30W провідна",
+                            "Бездротова": "23W Qi",
+                            "Battery Share": "Є"
+                        }
+                    }
+                },
+                
+            },
+            
+            
+        };
+
+        // Отримати ідентифікатор продукту з URL-адреси
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id'));
+        const product = productsData[productId];
+
+        // Завантажити візок
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        document.getElementById('cartCount').textContent = cart.length;
+
+        // Рендер продукту
+        if (product) {
+            document.title = `${product.fullName} - SmartShop`;
+            document.getElementById('breadcrumbProduct').textContent = product.fullName;
+            document.getElementById('productBrand').textContent = product.brand;
+            document.getElementById('productTitle').textContent = product.fullName;
+            document.getElementById('productDescription').textContent = product.description;
+            document.getElementById('productPrice').innerHTML = `${product.price.toLocaleString('uk-UA')} <small>₴</small>`;
+            
+            if (product.oldPrice) {
+                document.getElementById('productPrice').innerHTML += `<span class="old-price">${product.oldPrice.toLocaleString('uk-UA')} ₴</span>`;
+            }
+
+            // Зображення та значок
+            const imageDiv = document.getElementById('productImage');
+            imageDiv.innerHTML = `<img src="${product.img}" alt="${product.name}">`;
+            if (product.badge) {
+                imageDiv.innerHTML += `<div class="product-badge">${product.badge}</div>`;
+            }
+
+            // Технічні характеристики
+            const specsGrid = document.getElementById('specsGrid');
+            specsGrid.innerHTML = Object.values(product.specs).map(category => `
+                <div class="spec-category">
+                    <h3>${category.title}</h3>
+                    ${Object.entries(category.items).map(([label, value]) => `
+                        <div class="spec-row">
+                            <span class="spec-label">${label}</span>
+                            <span class="spec-value">${value}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+
+            
+
+            // відгуки
+            const reviews = [
+                {
+                    name: "Олександр К.",
+                    date: "15 січня 2024",
+                    rating: 5,
+                    text: "Чудовий телефон! Камера справді робить неймовірні фото. Батарея тримає весь день при активному використанні."
+                },
+                {
+                    name: "Марія В.",
+                    date: "10 січня 2024",
+                    rating: 5,
+                    text: "Дуже задоволена покупкою. Швидкий, красивий, зручний. Доставка була швидкою, все ідеально упаковано."
+                },
+                {
+                    name: "Дмитро П.",
+                    date: "5 січня 2024",
+                    rating: 4,
+                    text: "Хороший смартфон за свої гроші. Продуктивність на висоті, екран яскравий. Єдине - хотілося б швидшу зарядку."
+                }
+            ];
+
+            const reviewsContainer = document.getElementById('reviewsContainer');
+            reviewsContainer.innerHTML = reviews.map(review => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">${review.name}</span>
+                        <span class="review-date">${review.date}</span>
+                    </div>
+                    <div class="review-stars">${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}</div>
+                    <p class="review-text">${review.text}</p>
+                </div>
+            `).join('');
+        }
+
+        // Додати в кошик
+        function addToCart() {
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            const simpleProduct = products.find(p => p.id === productId);
+            if (simpleProduct) {
+                cart.push(simpleProduct);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                document.getElementById('cartCount').textContent = cart.length;
+                showNotification('Товар додано в кошик!');
+            }
+        }
+
+        // купити зараз
+        function buyNow() {
+            addToCart();
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 500);
+        }
+
+        // Перейти до кошика
+        function goToCart() {
+            window.location.href = 'index.html';
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #10ac84;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
